@@ -87,7 +87,8 @@ pmacsihMTToT1w/bin/register_t1w_to_ihmt.sh \
 
 The output is to a new BIDS derivative dataset, with the following structure:
 
-```t1wToihMT_2/
+```
+t1wToihMT_2/
 ├── sub-001/
     ├── ses-01/
         |--- anat/
