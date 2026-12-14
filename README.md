@@ -17,7 +17,7 @@ Example command:
 ```bash
 pmacsihMTToT1w/bin/gather_t1w_ihmt_inputs.sh \
   -a /project/ftdc_pipeline/data/antsnetct_062 \
-  -o $PWD/ihmtDistCorrInput \
+  -o $output_director/t1andihmt \
   -q /project/ftdc_misc/ihmt/proc \
   lists/test_batch.txt
 ```
@@ -25,14 +25,14 @@ pmacsihMTToT1w/bin/gather_t1w_ihmt_inputs.sh \
 Output structure:
 
 ```
-ihmtDistCorrInput/
+t1andihmt/
 ├── sub-001/
     ├── ses-01/
         |--- anat/
              └── sub-001_ses-01_desc-preproc_T1w.nii.gz
                  sub-001_ses-01_desc-antsnetct_mask.nii.gz
-                 sub-001_ses-01_desc-ihmtsomething.nii.gz
-                 sub-001_ses-01_desc-ihmtsomething_synthStrip_mask.nii.gz
+                 sub-001_ses-01_ihMTR.nii.gz
+
 ```
 
 
@@ -46,16 +46,16 @@ the purpose is merely to provide a consistent brain definition for registration.
 Example command:
 
 ```bash
-pmacsQSMToT1w/bin/synthstrip_t1w_ihmt.sh \
+pmacsihMTToT1w/bin/synthstrip_t1w_ihmt.sh \
   -c 0 \
-  -i ${PWD}/ihmtDistCorrInput \
+  -i ${output_directory}/t1andihmt \
   lists/test_batch.txt
 ```
 
 This adds the following files to each session directory:
 
 ```
-qsmDistCorrInput/
+t1andihmt/
 ├── sub-001/
     ├── ses-01/
         |--- anat/
@@ -79,15 +79,15 @@ Example command:
 ```bash
 pmacsihMTToT1w/bin/register_t1w_to_ihmt.sh \
   -a /project/ftdc_pipeline/data/antsnetct_062 \
-  -i ${PWD}/qsmDistCorrInput \
-  -o ${PWD}/t1wToihMT \
+  -i ${PWD}/t1andihmt \
+  -o ${PWD}/t1wToihMT_2 \
   -m synthstrip \
   lists/test_batch.txt
 ```
 
 The output is to a new BIDS derivative dataset, with the following structure:
 
-```t1wToihMT/
+```t1wToihMT_2/
 ├── sub-001/
     ├── ses-01/
         |--- anat/
@@ -95,4 +95,5 @@ The output is to a new BIDS derivative dataset, with the following structure:
                     sub-001_ses-01_space-ihmt_T1w.nii.gz
                     sub-001_ses-01_space-ihmt_seg-dkt31_dseg.nii.gz
                     sub-001_ses-01_space-ihmt_seg-hoa_dseg.nii.gz
+                    sub-001_ses-01_space-ihmt_seg-dkt31wmlobes_dseg.nii.gz
 ```
