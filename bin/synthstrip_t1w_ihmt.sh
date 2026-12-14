@@ -93,7 +93,7 @@ date=`date +%Y%m%d`
 
 mkdir -p ${inputBIDS}/code/logs
 
-bsub \
+bsub -Ne \
   -cwd . \
   -n 2 \
   -J synthstrip_t1w_qsm \

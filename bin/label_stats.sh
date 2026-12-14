@@ -84,7 +84,7 @@ for line in $(cat ${imageList}); do
 
   echo "Submitting label stats for participant ${participant}, session ${session}"
 
-  bsub \
+  bsub -Ne \
     -cwd . \
     -o "${input_dataset}/code/logs/label_stats_${participant}_${session}_${date}_%J.txt" \
     -n $nthreads \

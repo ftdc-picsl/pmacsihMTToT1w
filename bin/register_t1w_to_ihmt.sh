@@ -93,7 +93,7 @@ for line in $(cat ${imageList}); do
 
   echo "Submitting registration for participant ${participant}, session ${session}"
 
-  bsub \
+  bsub -Ne \
     -cwd . \
     -o "${output_dataset}/code/logs/register_t1w_to_ihmt_${participant}_${session}_${date}_%J.txt" \
     -n $nthreads \
