@@ -96,7 +96,7 @@ mkdir -p ${inputBIDS}/code/logs
 bsub -Ne \
   -cwd . \
   -n 2 \
-  -J synthstrip_t1w_qsm \
+  -J synthstrip_t1w_ihmt \
   -o "${inputBIDS}/code/logs/synthstrip_t1w_ihmt_${date}_%J.txt" \
     ${repoDir}/scripts/synthstrip_t1w_ihmt.sh \
       -f ${container} \
